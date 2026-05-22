@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AQUA MART – Browse, Order & Manage Water Products | Mobile App</title>
+  <meta name="description" content="The Aqua Mart mobile app lets you easily browse, order, and manage water products. Simple, convenient, and fast delivery of premium water filtration and storage solutions.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #1A2A3A;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Aqua Mart Premium Color Palette - Deep Blue & Aqua */
+    :root {
+      --primary: #0066B4;
+      --primary-dark: #004D8C;
+      --primary-light: #3A8FC1;
+      --primary-grad: linear-gradient(135deg, #0066B4, #0099D4);
+      --primary-grad-soft: linear-gradient(145deg, #0066B4, #0077BE);
+      --accent: #00B8D4;
+      --accent-light: #80DEEA;
+      --water-light: #E8F4F8;
+      --dark-bg: #0F2A3B;
+      --surface-card: #FFFFFF;
+      --surface-gray: #F8FAFC;
+      --border-subtle: #E2E8F0;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --shadow-sm: 0 4px 12px rgba(0, 102, 180, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 102, 180, 0.12);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 102, 180, 0.15);
+      --radius-card: 24px;
+      --radius-pill: 60px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      h2 { font-size: 1.6rem; }
+      .container { padding: 0 20px; }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary-grad);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 102, 180, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 102, 180, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 102, 180, 0.08);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-accent:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-grad);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section - App Focus */
+    .hero {
+      padding: 60px 0 80px;
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--water-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 60%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(0, 153, 212, 0.05), transparent);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0, 102, 180, 0.1);
+      border-radius: 60px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+    .hero-highlight {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .app-badges {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .app-badge {
+      background: #0F2A3B;
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .app-badge:hover {
+      transform: translateY(-3px);
+    }
+    /* Mobile Mockup */
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-mockup {
+      background: #1A2A3A;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      width: 300px;
+    }
+    .phone-screen {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+    .app-header {
+      background: var(--primary-grad);
+      padding: 16px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-product {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sale-banner {
+      background: var(--accent);
+      padding: 12px;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Main Task Section */
+    .main-task {
+      padding: 70px 0;
+      background: var(--surface-gray);
+    }
+    .task-card {
+      background: white;
+      border-radius: 32px;
+      padding: 48px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .task-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+    .task-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .step {
+      text-align: center;
+      flex: 1;
+      min-width: 150px;
+    }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-grad);
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+    }
+
+    /* Features/How It Works */
+    .features-section {
+      padding: 80px 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 12px auto 0;
+    }
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+    .feature-card {
+      background: var(--surface-card);
+      border-radius: 28px;
+      padding: 36px 28px;
+      flex: 1;
+      min-width: 220px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+    .feature-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 80px 0;
+      background: var(--surface-gray);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--water-light), #FFFFFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+    }
+    .product-info {
+      padding: 20px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .product-price {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+    .add-to-cart {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .add-to-cart:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: var(--dark-bg);
+      padding: 60px 0;
+      color: white;
+      text-align: center;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+    .stat-lg {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      display: block;
+    }
+
+    /* Order Process */
+    .order-process {
+      padding: 80px 0;
+    }
+    .process-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .process-item {
+      background: var(--surface-card);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--primary-grad);
+      padding: 70px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+      animation: shimmer 10s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { transform: translate(-30%, -30%); }
+      100% { transform: translate(30%, 30%); }
+    }
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-bg);
+      color: #94A3B8;
+      padding: 56px 0 36px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .footer-logo .logo-icon {
+      background: var(--primary-grad);
+    }
+    .footer-logo .logo-text {
+      color: white;
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .social-icons i {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .social-icons i:hover {
+      color: var(--accent-light);
+      transform: translateY(-3px);
+    }
+    hr {
+      border-color: #1E3A4A;
+      margin: 40px 0 24px;
+    }
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-container">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-tint"></i></div>
+      <span class="logo-text">AQUA MART</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#" class="btn-primary" style="padding: 8px 22px; font-size: 0.85rem;">Download App →</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-mobile-alt"></i> Mobile App Available</div>
+        <h1>Where <span class="hero-highlight">Purity</span> Meets <span class="hero-highlight">Performance</span></h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); margin: 24px 0 20px; max-width: 550px;">Browse, order, and manage water products easily through our simple and convenient mobile app. Clean water, delivered fast.</p>
+        <div class="app-badges">
+          <div class="app-badge"><i class="fab fa-apple fa-2x"></i> App Store</div>
+          <div class="app-badge"><i class="fab fa-google-play fa-2x"></i> Google Play</div>
+        </div>
+        <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#products" class="btn-primary"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+          <a href="#how-it-works" class="btn-outline"><i class="fas fa-play-circle"></i> How It Works</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="app-header">
+              <i class="fas fa-bars"></i>
+              <span><i class="fas fa-tint"></i> AQUA MART</span>
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div style="padding: 12px;">
+              <div class="app-product">
+                <span>💧 500L Water Tank</span>
+                <button class="btn-accent" style="padding: 4px 12px;">Order</button>
+              </div>
+              <div class="app-product">
+                <span>🔧 Carbon Filter Set</span>
+                <button class="btn-accent" style="padding: 4px 12px;">Order</button>
+              </div>
+              <div class="app-product">
+                <span>🚰 RO Purifier</span>
+                <button class="btn-accent" style="padding: 4px 12px;">Order</button>
+              </div>
+            </div>
+            <div class="sale-banner">
+              🔥 New Year Sale! Up to 30% OFF
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Task Section - Core Mission -->
+  <section class="main-task">
+    <div class="container">
+      <div class="task-card">
+        <div class="task-icon"><i class="fas fa-bullseye"></i></div>
+        <h2 style="margin-bottom: 16px;">Our Main Task</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">The main task of Aqua Mart is to let users easily browse, order, and manage water products through a simple and convenient mobile app.</p>
+        <div class="task-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Browse</h3>
+            <p style="color: var(--text-muted);">Explore water products easily</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Order</h3>
+            <p style="color: var(--text-muted);">One-tap checkout process</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Manage</h3>
+            <p style="color: var(--text-muted);">Track orders & reorder easily</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / How It Works -->
+  <section id="how-it-works" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple & Convenient Mobile App</h2>
+        <p>Everything you need to manage your water needs in one place</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><i class="fas fa-search"></i><h3>Easy Browsing</h3><p>Browse hundreds of water products with powerful filters</p></div>
+        <div class="feature-card"><i class="fas fa-credit-card"></i><h3>Fast Ordering</h3><p>One-tap checkout with multiple payment options</p></div>
+        <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Order Management</h3><p>Track orders, view history, and reorder with ease</p></div>
+        <div class="feature-card"><i class="fas fa-bell"></i><h3>Real-time Updates</h3><p>Get notifications about order status and promotions</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Browse Our Products</h2>
+        <p>Shop high-quality water filtration and storage solutions</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-image"><i class="fas fa-drum"></i></div>
+          <div class="product-info">
+            <div class="product-title">500L Water Storage Tank</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Food-grade polyethylene</div>
+            <div class="product-price">₱12,500</div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Order Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><i class="fas fa-filter"></i></div>
+          <div class="product-info">
+            <div class="product-title">Premium Carbon Filter Set</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">5-stage filtration</div>
+            <div class="product-price">₱3,850</div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Order Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><i class="fas fa-pump-water"></i></div>
+          <div class="product-info">
+            <div class="product-title">Water Pump System</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Automatic pressure control</div>
+            <div class="product-price">₱8,900</div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Order Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><i class="fas fa-faucet"></i></div>
+          <div class="product-info">
+            <div class="product-title">RO Water Purifier</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Reverse osmosis system</div>
+            <div class="product-price">₱15,900</div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="container stats-row">
+      <div><span class="stat-lg">50K+</span><span style="display: block; font-size: 0.85rem;">Orders Completed</span></div>
+      <div><span class="stat-lg">10K+</span><span style="display: block; font-size: 0.85rem;">Happy Customers</span></div>
+      <div><span class="stat-lg">98%</span><span style="display: block; font-size: 0.85rem;">On-Time Delivery</span></div>
+    </div>
+  </div>
+
+  <!-- Order Process -->
+  <section class="order-process">
+    <div class="container">
+      <div class="section-header">
+        <h2>How to Order in 3 Simple Steps</h2>
+        <p>Ordering water products has never been easier</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-item"><i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 12px 0;">1. Download App</h3><p style="color: var(--text-muted);">Get Aqua Mart on iOS or Android</p></div>
+        <div class="process-item"><i class="fas fa-search" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 12px 0;">2. Browse & Select</h3><p style="color: var(--text-muted);">Choose from hundreds of products</p></div>
+        <div class="process-item"><i class="fas fa-truck" style="font-size: 2rem; color: var(--primary);"></i><h3 style="margin: 12px 0;">3. Order & Deliver</h3><p style="color: var(--text-muted);">Fast delivery to your doorstep</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <h2 style="color: white;">Download the Aqua Mart App Today!</h2>
+    <p style="margin: 16px 0; opacity: 0.95;">Browse, order, and manage all your water needs in one place</p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+      <a href="#" class="btn-white"><i class="fab fa-apple"></i> App Store</a>
+      <a href="#" class="btn-white"><i class="fab fa-google-play"></i> Google Play</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="logo-icon"><i class="fas fa-tint"></i></div>
+            <span class="logo-text">AQUA MART</span>
+          </div>
+          <p style="max-width: 260px; margin-top: 12px;">Where Purity Meets Performance. Premium water solutions for every need.</p>
+          <div class="social-icons">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+          </div>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
+          <p><a href="#products" style="color: #94A3B8; line-height: 2;">Products</a></p>
+          <p><a href="#how-it-works" style="color: #94A3B8; line-height: 2;">How It Works</a></p>
+          <p><a href="#" style="color: #94A3B8; line-height: 2;">Support</a></p>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+          <p style="color: #94A3B8;"><i class="fas fa-phone"></i> +63 (2) 8123 4567</p>
+          <p style="color: #94A3B8; margin-top: 8px;"><i class="fas fa-envelope"></i> hello@aquamart.com</p>
+        </div>
+      </div>
+      <hr>
+      <p style="text-align: center; font-size: 0.75rem;">© 2026 AQUA MART. All Rights Reserved. Browse, Order, Manage — All in One App.</p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
